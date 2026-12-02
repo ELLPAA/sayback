@@ -1,0 +1,117 @@
+{
+  "name": "sayback-player",
+  "displayName": "Sayback Voice Player",
+  "description": "Accessible visual voice player controls (Status Bar + Bottom Panel Player) for Sayback MCP.",
+  "version": "0.1.0",
+  "publisher": "sayback",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Starting the local Sayback CLI or querying custom executable paths requires a trusted workspace."
+    }
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "sayback-container",
+          "title": "Sayback Player",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "sayback-container": [
+        {
+          "type": "webview",
+          "id": "sayback.playerView",
+          "name": "Sayback Player"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "sayback.openPanel",
+        "title": "Sayback: Open Visual Player"
+      },
+      {
+        "command": "sayback.toggle",
+        "title": "Sayback: Play / Pause"
+      },
+      {
+        "command": "sayback.prev",
+        "title": "Sayback: Previous Chunk"
+      },
+      {
+        "command": "sayback.next",
+        "title": "Sayback: Next Chunk"
+      },
+      {
+        "command": "sayback.replay",
+        "title": "Sayback: Replay Message from Start"
+      },
+      {
+        "command": "sayback.stop",
+        "title": "Sayback: Stop Playback"
+      },
+      {
+        "command": "sayback.flipStatusBar",
+        "title": "Sayback: Flip Status Bar Left / Right"
+      }
+    ],
+    "configuration": {
+      "title": "Sayback",
+      "properties": {
+        "sayback.executablePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "Optional custom machine-level path to the sayback executable (ignored in untrusted workspaces)."
+        },
+        "sayback.statusBarSide": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "default": "right",
+          "description": "Place Sayback Status Bar player controls on the right (default) or left."
+        },
+        "sayback.uiScale": {
+          "type": "string",
+          "enum": [
+            "S",
+            "M",
+            "L",
+            "XL"
+          ],
+          "default": "L",
+          "description": "Button and font scale inside the Sayback Player panel."
+        }
+      }
+    }
+  },
+  "homepage": "https://github.com/ELLPAA/sayback",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ELLPAA/sayback.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ELLPAA/sayback/issues"
+  }
+}
